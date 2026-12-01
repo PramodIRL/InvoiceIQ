@@ -1,0 +1,30 @@
+# Render Blueprint (optional): Render → New → Blueprint → pick this repo.
+# Secret values are NEVER written here: "sync: false" makes Render ask for them
+# in the dashboard. The other values are public, non-secret settings.
+services:
+  - type: web
+    name: invoiceiq-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: ./start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: APP_ENV
+        value: demo
+      - key: USE_EXTRACTION_CACHE
+        value: "1"
+      - key: STEP_DELAY_SECONDS
+        value: "0.3"
+      - key: GEMINI_API_KEY        # secret: entered in the Render dashboard
+        sync: false
+      - key: API_TOKEN             # secret: same value as in Streamlit secrets
+        sync: false
+      - key: ANTHROPIC_API_KEY     # only if AI_PROVIDER=claude (leave empty otherwise)
+        sync: false
+      - key: CLAUDE_MODEL          # only if AI_PROVIDER=claude
+        sync: false
