@@ -4,6 +4,16 @@ InvoiceIQ reads a vendor invoice PDF (text or scanned), checks it against vendor
 and decides: **APPROVED**, **NEEDS REVIEW**, **REJECTED** or **BLOCKED**, with the reasons and a next step.
 Core principle: **AI reads, rules decide.** The AI only extracts fields; plain Python rules make every decision.
 
+## Live demo
+
+**▶ https://invoiceiq-pramodirl.streamlit.app**
+
+- Backend API: https://invoiceiq-api-rgs4.onrender.com (interactive docs at
+  [/docs](https://invoiceiq-api-rgs4.onrender.com/docs); other routes need the API token)
+- Free hosting: if the demo has been idle, the first request can take about a minute while the backend
+  wakes up. Data resets on every restart, so click **Reset demo data**, then follow the [demo order](#demo-order).
+- Please don't upload real invoices: the demo is public.
+
 ## Architecture
 
 ```
