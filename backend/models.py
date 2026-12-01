@@ -93,12 +93,22 @@ class ExtractedInvoice(BaseModel):
     @field_validator("currency", mode="before")
     @classmethod
     def _blank_currency(cls, v):
+        if isinstance(v, dict):   # some models answer {"value": "INR", ...} like the header fields
+            v = v.get("value")
         return empty_to_none(v)
 
     @field_validator("tax_inclusive", mode="before")
     @classmethod
-    def _null_means_false(cls, v):
-        return False if v is None else v
+    def _to_bool(cls, v):
+        """true/false, also from {"value": ...}, "yes"/"no" or "true"/"false". Unclear → False
+        (prices before tax is the normal case, and the math check verifies it anyway)."""
+        if isinstance(v, dict):
+            v = v.get("value")
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, (int, float)):
+            return bool(v)
+        return str(v or "").strip().lower() in ("true", "yes", "y", "1", "inclusive")
 
     @field_validator("line_items", mode="before")
     @classmethod

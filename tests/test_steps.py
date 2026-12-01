@@ -76,3 +76,11 @@ def test_date_older_than_180_days():
     ctx = make_ctx(make_invoice(invoice_date=("2026-05-01", 0.95)))
     steps.check_fields(ctx, None)
     assert "INVALID_DATE" in codes(ctx)
+
+
+def test_flexible_tax_inclusive_and_currency_answers_are_accepted():
+    # Different AI providers answer these two fields in different shapes.
+    for raw, expected in [({"value": False, "confidence": 0.9}, False), ("no", False), ("true", True),
+                          (None, False), ("unknown", False), (1, True)]:
+        inv = ExtractedInvoice.model_validate({"tax_inclusive": raw, "currency": {"value": "INR"}})
+        assert inv.tax_inclusive is expected and inv.currency == "INR"
