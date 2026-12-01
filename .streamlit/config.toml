@@ -1,0 +1,12 @@
+# Streamlit settings (safe to commit: no secrets here; secrets.toml is git-ignored).
+[theme]
+base = "light"                 # the mockups are a light design
+primaryColor = "#4F46E5"       # indigo accent
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+
+[server]
+maxUploadSize = 5              # MB: same limit as the backend (POST /runs → 413 above 5 MB)
+
+[browser]
+gatherUsageStats = false
