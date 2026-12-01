@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "Greenleaf Logistics",
+    "confidence": 0.98,
+    "evidence": "Greenleaf Logistics"
+  },
+  "vendor_gstin": {
+    "value": "29AAGCG4521K1Z3",
+    "confidence": 0.98,
+    "evidence": "GSTIN: 29AAGCG4521K1Z3"
+  },
+  "invoice_number": {
+    "value": "GL/874",
+    "confidence": 0.98,
+    "evidence": "Invoice No: GL/874"
+  },
+  "invoice_date": {
+    "value": "2026-11-10",
+    "confidence": 0.98,
+    "evidence": "10-Nov-2026"
+  },
+  "po_number": {
+    "value": "PO-1003",
+    "confidence": 0.98,
+    "evidence": "PO Ref: PO-1003"
+  },
+  "subtotal": {
+    "value": 25450.0,
+    "confidence": 0.98,
+    "evidence": "Taxable Value 25,450.00"
+  },
+  "tax_total": {
+    "value": 4581.0,
+    "confidence": 0.95,
+    "evidence": "CGST @ 9% 2,290.50 SGST @ 9% 2,290.50"
+  },
+  "total": {
+    "value": 30031.0,
+    "confidence": 0.98,
+    "evidence": "Grand Total (Rs.) 30,031.00"
+  },
+  "line_items": [
+    {
+      "description": "Pallet storage - Oct",
+      "qty": 1.0,
+      "unit_price": 25450.0,
+      "amount": 25450.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

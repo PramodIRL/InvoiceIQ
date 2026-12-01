@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "QuickPrint Services",
+    "confidence": 0.99,
+    "evidence": "QuickPrint Services"
+  },
+  "vendor_gstin": {
+    "value": "27AAKFQ0099M1Z8",
+    "confidence": 0.99,
+    "evidence": "27AAKFQ0099M1Z8"
+  },
+  "invoice_number": {
+    "value": "QP/552",
+    "confidence": 0.99,
+    "evidence": "QP/552"
+  },
+  "invoice_date": {
+    "value": "2026-11-23",
+    "confidence": 0.99,
+    "evidence": "23-Nov-2026"
+  },
+  "po_number": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "subtotal": {
+    "value": 5000.0,
+    "confidence": 0.99,
+    "evidence": "5,000.00"
+  },
+  "tax_total": {
+    "value": 900.0,
+    "confidence": 0.99,
+    "evidence": "CGST @ 9% 450.00 SGST @ 9% 450.00"
+  },
+  "total": {
+    "value": 5900.0,
+    "confidence": 0.99,
+    "evidence": "5,900.00"
+  },
+  "line_items": [
+    {
+      "description": "Flyers printing",
+      "qty": 1000.0,
+      "unit_price": 5.0,
+      "amount": 5000.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

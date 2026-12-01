@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "Bright Star Traders",
+    "confidence": 0.98,
+    "evidence": "Bright Star Traders"
+  },
+  "vendor_gstin": {
+    "value": "07AAHFB3321L1Z9",
+    "confidence": 0.98,
+    "evidence": "07AAHFB3321L1Z9"
+  },
+  "invoice_number": {
+    "value": "BST/077",
+    "confidence": 0.98,
+    "evidence": "BST/077"
+  },
+  "invoice_date": {
+    "value": "2026-11-25",
+    "confidence": 0.98,
+    "evidence": "25-Nov-2026"
+  },
+  "po_number": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "subtotal": {
+    "value": 28000.0,
+    "confidence": 0.98,
+    "evidence": "28,000.00"
+  },
+  "tax_total": {
+    "value": 5040.0,
+    "confidence": 0.95,
+    "evidence": "CGST @ 9% 2,520.00 SGST @ 9% 2,520.00"
+  },
+  "total": {
+    "value": 33040.0,
+    "confidence": 0.98,
+    "evidence": "33,040.00"
+  },
+  "line_items": [
+    {
+      "description": "Packaging cartons",
+      "qty": 400.0,
+      "unit_price": 70.0,
+      "amount": 28000.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

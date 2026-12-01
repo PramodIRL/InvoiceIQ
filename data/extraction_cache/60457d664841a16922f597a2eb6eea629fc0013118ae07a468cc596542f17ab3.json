@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "TechNova Solutions",
+    "confidence": 0.98,
+    "evidence": "TechNova Solutions"
+  },
+  "vendor_gstin": {
+    "value": "29AAFCT7781Q1Z2",
+    "confidence": 0.98,
+    "evidence": "29AAFCT7781Q1Z2"
+  },
+  "invoice_number": {
+    "value": "TN/1158",
+    "confidence": 0.98,
+    "evidence": "TN/1158"
+  },
+  "invoice_date": {
+    "value": "2026-11-15",
+    "confidence": 0.98,
+    "evidence": "15-Nov-2026"
+  },
+  "po_number": {
+    "value": "PO-1002",
+    "confidence": 0.98,
+    "evidence": "PO-1002"
+  },
+  "subtotal": {
+    "value": 120000.0,
+    "confidence": 0.98,
+    "evidence": "1,20,000.00"
+  },
+  "tax_total": {
+    "value": 21600.0,
+    "confidence": 0.98,
+    "evidence": "10,800.00"
+  },
+  "total": {
+    "value": 141600.0,
+    "confidence": 0.98,
+    "evidence": "1,41,600.00"
+  },
+  "line_items": [
+    {
+      "description": "Office chair ergonomic mesh",
+      "qty": 30.0,
+      "unit_price": 4000.0,
+      "amount": 120000.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "Sharma Office Supplies",
+    "confidence": 0.95,
+    "evidence": "Sharma Office Supplies"
+  },
+  "vendor_gstin": {
+    "value": "27AABCS1234F1Z5",
+    "confidence": 0.95,
+    "evidence": "GSTIN: 27AABCS1234F1Z5"
+  },
+  "invoice_number": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "invoice_date": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "po_number": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "subtotal": {
+    "value": 8000.0,
+    "confidence": 0.95,
+    "evidence": "Taxable Value 8,000.00"
+  },
+  "tax_total": {
+    "value": 1440.0,
+    "confidence": 0.95,
+    "evidence": "CGST @ 9% 720.00 SGST @ 9% 720.00"
+  },
+  "total": {
+    "value": 9440.0,
+    "confidence": 0.95,
+    "evidence": "Grand Total (Rs.) 9,440.00"
+  },
+  "line_items": [
+    {
+      "description": "Sticky notes pack",
+      "qty": 100.0,
+      "unit_price": 80.0,
+      "amount": 8000.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

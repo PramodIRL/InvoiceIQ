@@ -1,0 +1,52 @@
+{
+  "vendor_name": {
+    "value": "Sharma Office Supplies",
+    "confidence": 0.95,
+    "evidence": "Sharma Office Supplies"
+  },
+  "vendor_gstin": {
+    "value": "27AABCS1234F1Z5",
+    "confidence": 0.95,
+    "evidence": "GSTIN: 27AABCS1234F1Z5"
+  },
+  "invoice_number": {
+    "value": "SOS/24-25/0430",
+    "confidence": 0.95,
+    "evidence": "Invoice No: SOS/24-25/0430"
+  },
+  "invoice_date": {
+    "value": "2026-11-27",
+    "confidence": 0.95,
+    "evidence": "27-Nov-2026"
+  },
+  "po_number": {
+    "value": null,
+    "confidence": 0.0,
+    "evidence": null
+  },
+  "subtotal": {
+    "value": 18500.0,
+    "confidence": 0.95,
+    "evidence": "Taxable Value 18,500.00"
+  },
+  "tax_total": {
+    "value": 3330.0,
+    "confidence": 0.95,
+    "evidence": "CGST @ 9% 1,665.00 SGST @ 9% 1,665.00"
+  },
+  "total": {
+    "value": 21830.0,
+    "confidence": 0.95,
+    "evidence": "Grand Total (Rs.) 21,830.00"
+  },
+  "line_items": [
+    {
+      "description": "Desk organiser set",
+      "qty": 50.0,
+      "unit_price": 370.0,
+      "amount": 18500.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}

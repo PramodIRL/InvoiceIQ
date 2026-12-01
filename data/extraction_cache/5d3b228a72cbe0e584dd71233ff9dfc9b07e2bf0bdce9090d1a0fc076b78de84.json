@@ -1,0 +1,64 @@
+{
+  "vendor_name": {
+    "value": "Greenleaf Logistics",
+    "confidence": 0.95,
+    "evidence": "Greenleaf Logistics"
+  },
+  "vendor_gstin": {
+    "value": "29AAGCG4521K1Z3",
+    "confidence": 0.95,
+    "evidence": "29AAGCG4521K1Z3"
+  },
+  "invoice_number": {
+    "value": "GL/889",
+    "confidence": 0.95,
+    "evidence": "GL/889"
+  },
+  "invoice_date": {
+    "value": "2026-11-24",
+    "confidence": 0.95,
+    "evidence": "24-Nov-2026"
+  },
+  "po_number": {
+    "value": "PO-1004",
+    "confidence": 0.95,
+    "evidence": "PO-1004"
+  },
+  "subtotal": {
+    "value": 61800.0,
+    "confidence": 0.95,
+    "evidence": "61,800.00"
+  },
+  "tax_total": {
+    "value": 11124.0,
+    "confidence": 0.95,
+    "evidence": "5,562.00"
+  },
+  "total": {
+    "value": 72924.0,
+    "confidence": 0.95,
+    "evidence": "72,924.00"
+  },
+  "line_items": [
+    {
+      "description": "Warehouse storage - Nov",
+      "qty": 1.0,
+      "unit_price": 40000.0,
+      "amount": 40000.0
+    },
+    {
+      "description": "Last-mile delivery",
+      "qty": 200.0,
+      "unit_price": 100.0,
+      "amount": 20000.0
+    },
+    {
+      "description": "Freight charges",
+      "qty": 1.0,
+      "unit_price": 1800.0,
+      "amount": 1800.0
+    }
+  ],
+  "tax_inclusive": false,
+  "currency": "INR"
+}
