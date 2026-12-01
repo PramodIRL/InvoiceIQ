@@ -1,0 +1,24 @@
+# Secrets: never commit
+.env
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+
+# Databases (SQLite + WAL side files)
+*.db
+*.db-wal
+*.db-shm
+
+# Uploaded invoices (keep the empty folder via .gitkeep)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Python / test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store

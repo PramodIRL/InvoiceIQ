@@ -1,0 +1,7 @@
+po_number,vendor_id,total_amount,status
+PO-1001,V001,12000,open
+PO-1002,V002,200000,open
+PO-1003,V003,25000,open
+PO-1004,V003,60000,open
+PO-1005,V001,30000,open
+PO-1006,V001,18500,open
