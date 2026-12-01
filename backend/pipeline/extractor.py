@@ -16,7 +16,7 @@ import httpx2  # installed with google-genai, which sends its requests through h
 from pydantic import ValidationError
 
 from backend import config
-from backend.models import ExtractedInvoice
+from backend.models import Extracted, ExtractedInvoice
 
 log = logging.getLogger("invoiceiq")
 
@@ -113,7 +113,9 @@ def _call_provider(doc):
         return _extract_gemini(doc)
     if config.AI_PROVIDER == "claude":
         return _extract_claude(doc)
-    raise ExtractionFailed(f"AI_PROVIDER must be 'gemini' or 'claude', not '{config.AI_PROVIDER}'.")
+    if config.AI_PROVIDER == "groq":
+        return _extract_groq(doc)
+    raise ExtractionFailed(f"AI_PROVIDER must be 'gemini', 'claude' or 'groq', not '{config.AI_PROVIDER}'.")
 
 
 def _call_with_one_retry(call):
@@ -265,3 +267,108 @@ def _extract_claude(doc):
         if block.type == "tool_use" and block.name == CLAUDE_TOOL_NAME:
             return block.input
     raise ExtractionFailed("Claude did not return the invoice fields.")
+
+
+# ---------------------------------------------------------------- Groq
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"   # OpenAI-compatible API
+GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
+
+
+def _groq_json_shape():
+    """The exact JSON shape we want, written out from the Pydantic model (so it can't drift)."""
+    header = {
+        name: {"value": "... or null", "confidence": 0.0, "evidence": "text as printed, or null"}
+        for name, field in ExtractedInvoice.model_fields.items()
+        if field.annotation is Extracted
+    }
+    return json.dumps({
+        **header,
+        "line_items": [{"description": "...", "qty": 0, "unit_price": 0, "amount": 0}],
+        "tax_inclusive": False,
+        "currency": "INR",
+    }, indent=1)
+
+
+def _groq_request(doc):
+    """Build the chat request: our rules + the JSON shape, then the invoice text or page images."""
+    instruction = (f"{USER_INSTRUCTION} Answer with ONE JSON object in exactly this shape "
+                   f"(every key present):\n{_groq_json_shape()}")
+    if doc["source_type"] == "scanned":
+        content = [
+            {"type": "image_url",
+             "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}}
+            for png in doc["images"]
+        ]
+    else:
+        content = [{"type": "text", "text": doc["text"]}]
+    content.append({"type": "text", "text": instruction})
+
+    return {
+        "model": config.GROQ_MODEL,
+        "temperature": 0,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": content},
+        ],
+    }
+
+
+def _extract_groq(doc):
+    """Ask a Groq model for the invoice as JSON. Returns the raw dict."""
+    import requests
+
+    if not config.GROQ_API_KEY:
+        raise ExtractionFailed("GROQ_API_KEY is missing: add it to .env")
+
+    headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
+    try:
+        response = requests.post(GROQ_URL, json=_groq_request(doc), headers=headers,
+                                 timeout=REQUEST_TIMEOUT_SECONDS)
+    except requests.Timeout as e:
+        raise _Retryable("The AI service timed out. Try again in a minute.") from e
+    except requests.ConnectionError as e:
+        raise _Retryable("Could not reach the AI service. Check your internet connection.") from e
+
+    if response.status_code != 200:
+        _handle_groq_error(response)
+
+    try:
+        text = response.json()["choices"][0]["message"]["content"] or ""
+    except (ValueError, KeyError, IndexError) as e:
+        raise ExtractionFailed("Groq returned an answer in an unexpected format.") from e
+    text = re.sub(r"(?s)<think>.*?</think>", "", text).strip()   # reasoning models may "think" first
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise ExtractionFailed("Groq's answer was not valid JSON.") from e
+
+
+def _handle_groq_error(response):
+    """Turn a Groq HTTP error into _Retryable or ExtractionFailed (never shows the key)."""
+    code = response.status_code
+    try:
+        message = str(response.json().get("error", {}).get("message", ""))
+    except ValueError:
+        message = response.text[:300]
+
+    if code == 429:
+        retry_after = response.headers.get("retry-after", "2")
+        wait = min(float(retry_after), MAX_RETRY_WAIT_SECONDS) if retry_after.replace(".", "").isdigit() else 2
+        raise _Retryable("Free-tier rate limit reached, wait a minute and try again.", wait)
+    if code >= 500:
+        raise _Retryable(f"The Groq service had a temporary problem ({code}). Try again in a minute.")
+    if code in (401, 403):
+        raise ExtractionFailed("GROQ_API_KEY was rejected: check the key in .env.")
+    model_missing = "model" in message.lower() and ("not found" in message.lower() or "does not exist" in message.lower())
+    if code == 404 or model_missing:
+        log.warning(
+            "Groq model error: %s\nList the models your key can use with:\n"
+            '  python -c "import requests; from backend import config; '
+            "print([m['id'] for m in requests.get('%s', headers={'Authorization': 'Bearer ' + config.GROQ_API_KEY}, timeout=30).json()['data']])\"",
+            message, GROQ_MODELS_URL,
+        )
+        raise ExtractionFailed(f"Groq model '{config.GROQ_MODEL}' was not found. "
+                               "Set GROQ_MODEL in .env to a model from the list.")
+    raise ExtractionFailed(f"Groq rejected the request ({code}): {message[:300]}")

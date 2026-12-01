@@ -30,7 +30,7 @@ Core principle: **AI reads, rules decide.** The AI only extracts fields; plain P
    1 Duplicate file  2 Read PDF  3 AI extraction  4 Field checks  5 Math
    6 Vendor  7 Duplicate invoice  8 PO match  9 PO reconciliation  →  decide()
    │                     │
-   │                     └─ extractor.py ──► Gemini (free tier) or Claude
+   │                     └─ extractor.py ──► Gemini, Groq (free tiers) or Claude
    │                                         cached in data/extraction_cache/<hash>.json
    ▼
  SQLite (data/invoiceiq.db) via backend/repository.py (all SQL lives there)
@@ -56,8 +56,9 @@ APP_ENV=demo
 USE_EXTRACTION_CACHE=1
 ```
 
-(Or `AI_PROVIDER=claude` with `ANTHROPIC_API_KEY`.) The default Gemini model is `gemini-3.5-flash`;
-set `GEMINI_MODEL` to change it. Never commit `.env`: it is in `.gitignore`.
+Or `AI_PROVIDER=groq` with `GROQ_API_KEY` (free tier at console.groq.com; default model `qwen/qwen3.8-27b`,
+which can read scanned pages), or `AI_PROVIDER=claude` with `ANTHROPIC_API_KEY`. The default Gemini model is
+`gemini-3.5-flash`; set `GEMINI_MODEL` / `GROQ_MODEL` to change a model. Never commit `.env`: it is in `.gitignore`.
 
 The 13 demo invoices are already extracted in `data/extraction_cache/`, so the demo and the tests
 work **without a key and without internet**. A key is only needed for new PDFs.

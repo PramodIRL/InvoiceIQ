@@ -24,7 +24,8 @@ Python 3.11+ · Streamlit (frontend) · FastAPI + uvicorn (backend API) · SQLit
 Claude API (`anthropic` SDK) for extraction · pdfplumber (text) · PyMuPDF/`fitz` (scans → PNG) ·
 RapidFuzz (fuzzy matching) · Pydantic (validation) · reportlab (demo PDFs) · pytest.
 **Extraction AI is switchable (everything must stay free):** `AI_PROVIDER=gemini` (Google AI Studio free tier,
-`google-genai` SDK) or `AI_PROVIDER=claude` (Anthropic SDK, one-time free credit). Same output either way.
+`google-genai` SDK), `AI_PROVIDER=claude` (Anthropic SDK, one-time free credit) or `AI_PROVIDER=groq` (Groq free
+tier, OpenAI-compatible API called with `requests`; the model must accept images). Same output either way.
 
 requirements.txt:
 ```
@@ -88,7 +89,8 @@ LINE_MATCH = 80               # RapidFuzz score to match invoice line to PO line
 DUP_DATE_WINDOW_DAYS = 7
 PO_INFER_MIN_SCORE = 0.90
 PO_INFER_MIN_GAP = 0.15
-AI_PROVIDER = env, "gemini" or "claude" (default "gemini")
+AI_PROVIDER = env, "gemini", "claude" or "groq" (default "gemini")
+GROQ_API_KEY / GROQ_MODEL = env, default model "qwen/qwen3.8-27b" (vision + JSON mode; verify in the Groq console)
 GEMINI_API_KEY / GEMINI_MODEL = env, default model "gemini-2.5-flash" (verify current free-tier model name in Google AI Studio)
 ANTHROPIC_API_KEY / CLAUDE_MODEL = env, default "claude-sonnet-5-5"
 USE_EXTRACTION_CACHE = env, default "1"
@@ -198,6 +200,8 @@ PO-1006 0/18,500 with ₹18,500 pending review.
     text part, scanned pages as PNG image parts (`types.Part.from_bytes(data=png, mime_type="image/png")`).
   - Claude: forced tool `record_invoice` (input_schema from the Pydantic model), `tool_choice` set to that
     tool; text block or base64 PNG image blocks.
+  - Groq: POST to the OpenAI-compatible chat completions URL with `requests`, `response_format` json_object,
+    the JSON shape spelled out in the prompt (built from the Pydantic model); text, or base64 PNG `image_url` parts.
   - On HTTP 429 / quota errors: wait and retry once, then raise ExtractionFailed with a clear message
     ("free-tier rate limit reached, try again in a minute").
 - Each header field is `{"value": ..., "confidence": 0-1, "evidence": "text read"}`. Fields: vendor_name,

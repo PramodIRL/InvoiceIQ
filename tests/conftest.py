@@ -14,6 +14,7 @@ def offline(monkeypatch, tmp_path):
     """For EVERY test: AI calls fail loudly, uploads go to a temp folder, no step delay."""
     monkeypatch.setattr(extractor, "_extract_gemini", _no_ai)
     monkeypatch.setattr(extractor, "_extract_claude", _no_ai)
+    monkeypatch.setattr(extractor, "_extract_groq", _no_ai)
     monkeypatch.setattr(config, "USE_EXTRACTION_CACHE", True)
     monkeypatch.setattr(config, "UPLOADS_DIR", tmp_path / "uploads")
     monkeypatch.setattr(config, "API_TOKEN", None)   # tests that need a token set it themselves

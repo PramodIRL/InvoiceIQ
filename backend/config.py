@@ -29,11 +29,13 @@ PO_INFER_MIN_SCORE = 0.90
 PO_INFER_MIN_GAP = 0.15
 
 # --- AI provider (extraction only) ---
-AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini").strip().lower()   # "gemini" or "claude"
+AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini").strip().lower()   # "gemini", "claude" or "groq"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash"   # 2.5-flash is closed to new keys; 3.8 and 3.7 flash were overloaded (Nov 2026)
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL") or "claude-sonnet-5-5"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL") or "qwen/qwen3.8-27b"   # must accept images (scanned invoices) and JSON mode
 USE_EXTRACTION_CACHE = os.getenv("USE_EXTRACTION_CACHE", "1") == "1"
 
 # --- App settings ---
