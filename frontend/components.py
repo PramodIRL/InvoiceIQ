@@ -3,7 +3,9 @@
 Everything shown here comes from the API's JSON. Text from invoices is escaped
 with html.escape() before it goes into HTML, so an invoice can never inject markup.
 """
-from datetime import datetime, timezone
+import os
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from html import escape
 
 import streamlit as st
@@ -244,11 +246,22 @@ def status_badge(decision):
     return f'<span class="iq-badge" style="background:{bg};color:{fg}">{escape(label)}</span>'
 
 
+def _display_timezone():
+    """Times are shown in this zone (default India), not the server's: cloud servers run on UTC."""
+    try:
+        return ZoneInfo(os.getenv("DISPLAY_TIMEZONE", "Asia/Kolkata"))
+    except ZoneInfoNotFoundError:   # no timezone database on the machine: fall back to IST
+        return timezone(timedelta(hours=5, minutes=30))
+
+
+DISPLAY_TZ = _display_timezone()
+
+
 def local_time(utc_text):
-    """'2026-12-01 14:44:12' (UTC from SQLite) → a datetime in local time."""
+    """'2026-12-01 14:44:12' (UTC from SQLite) → a datetime in DISPLAY_TZ."""
     if not utc_text:
         return None
-    return datetime.fromisoformat(utc_text).replace(tzinfo=timezone.utc).astimezone()
+    return datetime.fromisoformat(utc_text).replace(tzinfo=timezone.utc).astimezone(DISPLAY_TZ)
 
 
 def nice_date(iso):

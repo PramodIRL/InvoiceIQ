@@ -61,3 +61,19 @@ def test_full_demo_matches_the_expected_dashboard(conn):
     assert balance(conn, "PO-1006")["pending_review"] == 18500
     assert balance(conn, "PO-1003")["approved"] == 25450   # +₹450 within tolerance
     assert balance(conn, "PO-1005")["remaining"] == 20000
+
+
+def test_same_invoice_processed_in_parallel_is_approved_only_once(conn):
+    # Two uploads of the same invoice at the same moment must not both be approved
+    # (the pipeline lock makes the second one see the first one's decision).
+    import threading
+    data = demo_pdf("05a_split").read_bytes()
+    run_ids = [runner.create_run_from_bytes("05a_split.pdf", data) for _ in range(2)]
+    threads = [threading.Thread(target=runner.run_pipeline, args=(r,)) for r in run_ids]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    decisions = sorted(repository.get_run(conn, r)["decision"] for r in run_ids)
+    assert decisions == ["APPROVED", "REJECTED"]
+    assert balance(conn, "PO-1002")["approved"] == 120000

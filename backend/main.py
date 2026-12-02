@@ -53,7 +53,8 @@ async def require_api_token(request: Request, call_next):
     """If API_TOKEN is set, every route except /health and /docs needs X-API-Token."""
     if config.API_TOKEN and request.url.path not in OPEN_PATHS:
         sent = request.headers.get("X-API-Token", "")
-        if not secrets.compare_digest(sent, config.API_TOKEN):   # constant-time compare
+        # constant-time compare, on bytes: str compare_digest crashes on non-ASCII input
+        if not secrets.compare_digest(sent.encode(), config.API_TOKEN.encode()):
             return JSONResponse({"detail": "Missing or wrong X-API-Token header."}, status_code=401)
     return await call_next(request)
 
@@ -211,6 +212,9 @@ def demo_reset(conn=Depends(get_conn)):
     """Wipe all runs, reseed vendors/POs, delete uploads. Demo mode only. Keeps the cache."""
     if config.APP_ENV != "demo":
         raise HTTPException(403, "Reset is only allowed when APP_ENV=demo.")
+    if repository.count_processing_runs(conn):
+        # Deleting a run that is still being processed would break it halfway.
+        raise HTTPException(409, "An invoice is still being processed. Wait a few seconds, then reset.")
     seed.reset_and_seed(conn)
     deleted = 0
     for path in config.UPLOADS_DIR.glob("*"):

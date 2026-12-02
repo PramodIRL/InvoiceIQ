@@ -6,6 +6,7 @@ process_file(path)       → both of the above, synchronously (scripts and tests
 """
 import hashlib
 import os
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -27,6 +28,12 @@ STEPS = [
     ("PO match", steps.match_po, ("invoice", "vendor")),
     ("PO reconciliation", steps.reconcile_po, ("invoice", "po_open")),
 ]
+
+# Only one invoice is checked and saved at a time. Without this, two invoices for the
+# same PO (or the same invoice uploaded twice) processed in parallel could both read the
+# same "remaining balance" / "no duplicate yet" and both be approved. One backend process
+# runs all pipelines, so a simple lock is enough; a second upload just waits its turn.
+PIPELINE_LOCK = threading.Lock()
 
 # Why a step was skipped, in plain words.
 SKIP_REASONS = {
@@ -60,6 +67,12 @@ def create_run_from_bytes(filename, data):
 
 def run_pipeline(run_id):
     """Run every step, decide, save. Never raises: errors mark the run 'error'."""
+    with PIPELINE_LOCK:
+        _run_pipeline(run_id)
+
+
+def _run_pipeline(run_id):
+    """The pipeline itself. Always called while holding PIPELINE_LOCK."""
     conn = db.connect()
     current_step = None
     try:

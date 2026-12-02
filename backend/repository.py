@@ -176,6 +176,11 @@ def mark_error(conn, run_id, message):
     conn.commit()
 
 
+def count_processing_runs(conn):
+    """How many runs are still being processed right now."""
+    return conn.execute("SELECT COUNT(*) FROM runs WHERE status = 'processing'").fetchone()[0]
+
+
 def fail_stale_runs(conn):
     """On start-up: runs still 'processing' were interrupted. Returns how many were fixed."""
     cur = conn.execute(

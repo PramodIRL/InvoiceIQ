@@ -273,6 +273,7 @@ def _extract_claude(doc):
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"   # OpenAI-compatible API
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
+GROQ_MAX_IMAGES = 5   # Groq's vision models take only a few images per request: check the docs for your model
 
 
 def _groq_json_shape():
@@ -295,6 +296,10 @@ def _groq_request(doc):
     instruction = (f"{USER_INSTRUCTION} Answer with ONE JSON object in exactly this shape "
                    f"(every key present):\n{_groq_json_shape()}")
     if doc["source_type"] == "scanned":
+        if len(doc["images"]) > GROQ_MAX_IMAGES:
+            raise ExtractionFailed(
+                f"This scanned PDF has {len(doc['images'])} pages, but Groq reads at most "
+                f"{GROQ_MAX_IMAGES} page images at once. Split the PDF, or use AI_PROVIDER=gemini or claude.")
         content = [
             {"type": "image_url",
              "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}}

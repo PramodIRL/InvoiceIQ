@@ -40,3 +40,9 @@ def test_groq_bad_key_is_a_plain_message_without_the_key():
 def test_groq_unknown_model_names_the_setting_to_change():
     with pytest.raises(extractor.ExtractionFailed, match="GROQ_MODEL"):
         extractor._handle_groq_error(FakeResponse(404, "The model `x` does not exist"))
+
+
+def test_groq_refuses_scans_with_too_many_pages_clearly():
+    doc = {"source_type": "scanned", "text": "", "images": [b"png"] * (extractor.GROQ_MAX_IMAGES + 1)}
+    with pytest.raises(extractor.ExtractionFailed, match="Split the PDF"):
+        extractor._groq_request(doc)

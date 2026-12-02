@@ -54,3 +54,18 @@ def test_api_token_is_required_when_set(client, monkeypatch):
     assert client.get("/dashboard", headers={"X-API-Token": "wrong"}).status_code == 401
     assert client.get("/dashboard", headers={"X-API-Token": "test-token"}).status_code == 200
     assert client.get("/health").status_code == 200   # health stays open
+
+
+def test_reset_is_refused_while_an_invoice_is_processing(client, conn):
+    from backend import repository
+    repository.create_run(conn, "busy.pdf", "abc")   # a run stuck in 'processing'
+    conn.commit()
+    response = client.post("/demo/reset")
+    assert response.status_code == 409
+
+
+def test_non_ascii_token_is_a_clean_401(client, monkeypatch):
+    monkeypatch.setattr(config, "API_TOKEN", "test-token")
+    # Sent as raw bytes, the way a real client can send them (the server decodes them as "tök").
+    response = client.get("/dashboard", headers={"X-API-Token": "tök".encode("latin-1")})
+    assert response.status_code == 401

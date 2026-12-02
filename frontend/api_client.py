@@ -72,14 +72,25 @@ def _error_message(response):
 
 # --- Runs ---
 
+def wake_up():
+    """GET /health, retried while a sleeping free server starts. Raises ServerUnavailable."""
+    _request("GET", "/health")
+
+
 def start_run(file_name, data):
-    """Upload a PDF. Returns the new run_id (the pipeline runs in the background)."""
+    """Upload a PDF. Returns the new run_id (the pipeline runs in the background).
+
+    Wakes the server first: an upload is not retried after a timeout (it may already have
+    created a run), so it must only be sent once the server is awake.
+    """
+    wake_up()
     files = {"file": (file_name, data, "application/pdf")}
     return _request("POST", "/runs", timeout=UPLOAD_TIMEOUT, files=files).json()["run_id"]
 
 
 def run_demo(name):
     """Run one demo invoice by file name. Returns the new run_id."""
+    wake_up()
     return _request("POST", f"/demo/run/{requests.utils.quote(name)}").json()["run_id"]
 
 
