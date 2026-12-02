@@ -77,7 +77,7 @@ class LineItem(BaseModel):
 
 
 class ExtractedInvoice(BaseModel):
-    """Everything the AI reads from one invoice (CLAUDE.md section 7)."""
+    """Everything the AI reads from one invoice."""
     vendor_name: Extracted = Field(default_factory=Extracted)
     vendor_gstin: Extracted = Field(default_factory=Extracted)
     invoice_number: Extracted = Field(default_factory=Extracted)

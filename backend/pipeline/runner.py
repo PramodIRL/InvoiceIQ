@@ -16,7 +16,7 @@ from backend.pipeline import matching, steps
 from backend.pipeline.context import RunContext
 from backend.pipeline.decision import decide
 
-# (name, function, needs): exactly as the table in CLAUDE.md section 8.
+# (name, function, needs): the 9 checks, in order. A step runs only if its needs are met.
 STEPS = [
     ("Duplicate file check", steps.check_duplicate_file, ()),
     ("Read PDF", steps.read_document, ()),

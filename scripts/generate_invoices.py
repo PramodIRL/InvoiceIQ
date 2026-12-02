@@ -1,4 +1,4 @@
-"""Generate the 13 demo invoice PDFs (CLAUDE.md section 6).
+"""Generate the 13 demo invoice PDFs.
 
 Run from the project root:  python scripts/generate_invoices.py
 
@@ -52,7 +52,7 @@ VENDORS = {
 
 CHAIR = "Office chair ergonomic mesh"
 
-# One dict per invoice, copied from the table in CLAUDE.md section 6.
+# One dict per demo invoice (the edge cases are listed in the README).
 # invoice_no / invoice_date / po = None means "completely absent from the PDF".
 # subtotal / gst / total are the PRINTED values (10_bad_math prints a wrong subtotal on purpose).
 INVOICES = [

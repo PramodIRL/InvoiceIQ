@@ -67,7 +67,7 @@ def best_line_match(description, po_lines):
 
 
 def score_po_candidate(subtotal, invoice_descriptions, remaining, po_descriptions):
-    """How well an invoice fits a PO, 0–1 (CLAUDE.md section 8).
+    """How well an invoice fits a PO, 0–1.
 
     score = 0.5 × amount_score + 0.5 × line_score
     amount_score = 1 − |subtotal − remaining| / max(subtotal, remaining)

@@ -45,7 +45,7 @@ def test_missing_run_is_404(client):
 
 
 def test_demo_run_rejects_names_that_are_not_demo_files(client):
-    assert client.post("/demo/run/CLAUDE.md").status_code == 404
+    assert client.post("/demo/run/README.md").status_code == 404
 
 
 def test_api_token_is_required_when_set(client, monkeypatch):

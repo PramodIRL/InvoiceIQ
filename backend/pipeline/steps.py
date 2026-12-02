@@ -1,4 +1,4 @@
-"""The 9 pipeline steps (CLAUDE.md section 8).
+"""The 9 pipeline steps.
 
 Each step is fn(ctx, conn) -> (status, message):
   passed  = nothing wrong (only info findings)
