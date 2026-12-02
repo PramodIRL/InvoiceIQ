@@ -77,6 +77,14 @@ def wake_up():
     _request("GET", "/health")
 
 
+def is_awake():
+    """True if the server answers /health within 3 seconds (one try, no retries)."""
+    try:
+        return requests.get(f"{API_URL}/health", headers=_headers(), timeout=3).ok
+    except (requests.ConnectionError, requests.Timeout):
+        return False
+
+
 def start_run(file_name, data):
     """Upload a PDF. Returns the new run_id (the pipeline runs in the background).
 
