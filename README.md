@@ -7,6 +7,8 @@ have we seen this invoice before, do the numbers add up, and does it match what 
 Then it decides **Approved**, **Needs review**, **Rejected** or **Blocked**, and shows exactly why.
 
 ### ▶ [Try the live demo](https://invoiceiq-pramodirl.streamlit.app)
+### ▶ [Watch the demo video](https://youtu.be/oMQH9hSWPNg)
+
 
 ![InvoiceIQ dashboard: 12 invoices processed, with decisions, reasons and purchase-order balances](docs/screenshots/dashboard.png)
 
